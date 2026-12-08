@@ -2246,6 +2246,7 @@ async fn extract_caller_identity_inbound(
                                         surface
                                             .config_id()
                                             .map(str::to_string),
+                                        surface.tenant_id.as_deref(),
                                         surface.issuer_id.clone(),
                                         crate::identity::filesystem::IdentityOrigin::ExternalCaller,
                                     )
@@ -8188,6 +8189,7 @@ async fn process_charged_forward_request(
                                             identity_ext,
                                             channel_id,
                                             surface.config_id().map(str::to_string),
+                                            surface.tenant_id.as_deref(),
                                             surface.issuer_id.clone(),
                                             crate::identity::filesystem::IdentityOrigin::Managed,
                                         )
