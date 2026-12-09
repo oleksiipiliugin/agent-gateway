@@ -21,19 +21,6 @@ ignore = [
     # rustls-webpki 0.101.7 — Wildcard name constraints (fix requires ≥0.103.12)
     "RUSTSEC-2026-0099",
 
-    # quick-xml ≤0.40 — Quadratic run time when checking a start tag for duplicate
-    # attribute names. Severity 7.5 (high). Fix requires ≥0.41.0, but samael
-    # (SAML auth dependency) pins quick-xml <0.40 and reqsign-aws-v4 pins <0.39.
-    # Tracked for resolution when samael/reqsign release compatible versions.
-    # https://rustsec.org/advisories/RUSTSEC-2026-0194
-    "RUSTSEC-2026-0194",
-
-    # quick-xml ≤0.40 — Unbounded namespace-declaration allocation in NsReader
-    # enables memory-exhaustion denial of service. Severity 7.5 (high).
-    # Same root cause as RUSTSEC-2026-0194; blocked on same samael/reqsign pins.
-    # https://rustsec.org/advisories/RUSTSEC-2026-0195
-    "RUSTSEC-2026-0195",
-
     # rkyv 0.7.46 — Insufficient archive validation can cause out-of-bounds
     # reads in archives containing Rc/Arc. Fix requires ≥0.8.17, but
     # rust_decimal 1.42.1 (latest) still depends on rkyv 0.7.
